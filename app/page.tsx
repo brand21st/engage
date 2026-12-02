@@ -1,680 +1,334 @@
-import React from 'react';
-import Link from 'next/link';
+import Link from "next/link";
+import {
+  ArrowRight,
+  CalendarDays,
+  CalendarClock,
+  Eye,
+  Link2,
+  PenLine,
+  Plug,
+  RotateCcw,
+  Ban,
+  Sparkles,
+  Wallet,
+  Feather,
+} from "lucide-react";
+import { Logo } from "@/components/landing/logo";
+import { ComposerMockup } from "@/components/landing/composer-mockup";
+import { Pricing } from "@/components/landing/pricing";
+import { Faq } from "@/components/landing/faq";
+
+const focusRing = "outline-none focus-visible:ring-3 focus-visible:ring-indigo-500/50";
+const primaryCta = `inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 text-base font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-indigo-700 ${focusRing}`;
+const secondaryCta = `inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-white px-6 text-base font-semibold text-indigo-900 transition-colors duration-200 hover:bg-indigo-50 ${focusRing}`;
+
+const FREE_NETWORKS = ["Bluesky", "LinkedIn", "Pinterest", "YouTube"];
+const PAID_NETWORKS = ["X", "Instagram", "TikTok", "Facebook", "Threads"];
+
+const PILLARS = [
+  {
+    icon: Wallet,
+    title: "Free for real",
+    body: "A free plan that stays free. No card at sign-up, no seven-day countdown, no surprise paywall on post six.",
+  },
+  {
+    icon: Feather,
+    title: "Simple on purpose",
+    body: "One screen to write, one to see your week. No modes to switch, no tutorial to sit through.",
+  },
+  {
+    icon: Sparkles,
+    title: "Sounds like you",
+    body: "Paste a few past posts. The AI writer learns your tone and rewrites each idea to fit every network.",
+  },
+];
+
+const STEPS = [
+  {
+    icon: Plug,
+    title: "Connect your accounts",
+    body: "Sign in to each network once. Add more than one account per network if you run several brands.",
+  },
+  {
+    icon: PenLine,
+    title: "Write once",
+    body: "Draft the post yourself or from a topic or link. Tweak any network on its own tab, with live previews and character counts.",
+  },
+  {
+    icon: CalendarClock,
+    title: "Schedule it",
+    body: "Post now, pick a time, or drop it into your next free weekly slot. We publish it and tell you when it's live.",
+  },
+];
+
+const FEATURES = [
+  {
+    icon: Eye,
+    title: "See it before it posts",
+    body: "Per-network previews and character counts catch the too-long X post before your followers do.",
+    span: "md:col-span-2",
+  },
+  {
+    icon: Link2,
+    title: "Repurpose a link",
+    body: "Paste an article or your own notes and get draft posts for each network.",
+    span: "",
+  },
+  {
+    icon: CalendarDays,
+    title: "A calendar you'll use",
+    body: "Week and month views. Drag a post to move it. Set weekly slots once and stop picking times.",
+    span: "",
+  },
+  {
+    icon: RotateCcw,
+    title: "Nothing fails quietly",
+    body: "If a post doesn't go out, you see why in plain English, with a retry button. Short outages are retried for you.",
+    span: "md:col-span-2",
+  },
+  {
+    icon: Ban,
+    title: "No branding on your posts",
+    body: "Your posts are yours. We never add a “sent with” tag, on any plan.",
+    span: "md:col-span-3",
+  },
+];
 
 export default function Home() {
   return (
-    <div style={styles.wrapper}>
-      {/* Background glow effects */}
-      <div style={styles.glowTopLeft} />
-      <div style={styles.glowTopRight} />
+    <div className="min-h-dvh bg-[#F7F6FF] text-indigo-950">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold"
+      >
+        Skip to content
+      </a>
 
-      {/* Navigation Header */}
-      <header style={styles.navbar}>
-        <div style={styles.navContainer}>
-          <Link href="/" style={styles.brand}>
-            <div style={styles.brandIcon}>⚡</div>
-            <span style={styles.brandText}>FastNextJS</span>
-            <span style={styles.brandVersion}>v16</span>
-          </Link>
-
-          <nav style={styles.navLinks}>
-            <a href="#features" style={styles.navLink}>Features</a>
-            <a href="#stack" style={styles.navLink}>Tech Stack</a>
-            <a href="https://nextjs.org/docs" target="_blank" rel="noopener noreferrer" style={styles.navLink}>Docs</a>
-            <a href="https://github.com/tubeguruji" target="_blank" rel="noopener noreferrer" style={styles.navLink}>GitHub</a>
+      {/* Nav */}
+      <header className="sticky top-0 z-40 border-b border-indigo-100/70 bg-[#F7F6FF]/85 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5">
+          <Logo />
+          <nav aria-label="Main" className="hidden items-center gap-1 text-sm font-medium text-slate-600 md:flex">
+            {[
+              ["How it works", "#how"],
+              ["Features", "#features"],
+              ["Pricing", "#pricing"],
+              ["FAQ", "#faq"],
+            ].map(([label, href]) => (
+              <a
+                key={href}
+                href={href}
+                className={`rounded-lg px-3 py-2 transition-colors duration-200 hover:text-indigo-900 ${focusRing}`}
+              >
+                {label}
+              </a>
+            ))}
           </nav>
-
-          <div style={styles.navAuth}>
-            <Link href="/sign-in" style={styles.signInBtn}>
-              Sign In
+          <div className="flex items-center gap-2">
+            <Link
+              href="/sign-in"
+              className={`hidden rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition-colors duration-200 hover:text-indigo-900 sm:inline-flex ${focusRing}`}
+            >
+              Sign in
             </Link>
-            <Link href="/sign-up" style={styles.getStartedNavBtn}>
-              Get Started →
+            <Link
+              href="/sign-up"
+              className={`inline-flex min-h-10 items-center rounded-lg bg-indigo-600 px-4 text-sm font-semibold text-white transition-colors duration-200 hover:bg-indigo-700 ${focusRing}`}
+            >
+              Start free
             </Link>
           </div>
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section style={styles.heroSection}>
-        <div style={styles.heroBadge}>
-          <span style={styles.badgePulse} />
-          <span>Production-Ready Next.js 16 SaaS Starter</span>
-        </div>
-
-        <h1 style={styles.heroTitle}>
-          Launch Your Next SaaS{' '}
-          <span style={styles.gradientText}>10x Faster</span>
-        </h1>
-
-        <p style={styles.heroSubtitle}>
-          The ultimate boilerplate configured with type-safe databases, modular auth, payment gateways,
-          background cron schedulers, and modern UI libraries. Stop configuring — start shipping.
-        </p>
-
-        {/* CTA Buttons */}
-        <div style={styles.ctaGroup}>
-          <Link href="/sign-up" style={styles.primaryCta}>
-            <span>🚀 Get Started Free</span>
-          </Link>
-          <a href="#features" style={styles.secondaryCta}>
-            <span>Explore Architecture ↓</span>
-          </a>
-        </div>
-
-        {/* CLI Terminal Command Box */}
-        <div style={styles.terminalBox}>
-          <div style={styles.terminalHeader}>
-            <div style={styles.dotRed} />
-            <div style={styles.dotYellow} />
-            <div style={styles.dotGreen} />
-            <span style={styles.terminalTitle}>bash</span>
-          </div>
-          <div style={styles.terminalContent}>
-            <span style={styles.terminalPrompt}>$</span>
-            <span style={styles.terminalCommand}>npx create-fastnextjs-app@latest</span>
-          </div>
-        </div>
-
-        {/* Tech Stack Banner */}
-        <div id="stack" style={styles.stackBanner}>
-          <span style={styles.stackLabel}>POWERED BY MODERN TECH STACK</span>
-          <div style={styles.stackPills}>
-            <span style={styles.stackPill}>⚡ Next.js 16 (Turbopack)</span>
-            <span style={styles.stackPill}>⚛️ React 19</span>
-            <span style={styles.stackPill}>🔒 NextAuth / Clerk</span>
-            <span style={styles.stackPill}>🗄️ Drizzle / Neon / Supabase</span>
-            <span style={styles.stackPill}>💳 Stripe / Lemon Squeezy</span>
-            <span style={styles.stackPill}>⏰ Inngest Jobs</span>
-            <span style={styles.stackPill}>📧 Resend API</span>
-          </div>
-        </div>
-      </section>
-
-      {/* Features Grid Section */}
-      <section id="features" style={styles.featuresSection}>
-        <div style={styles.sectionHeader}>
-          <span style={styles.sectionBadge}>CORE CAPABILITIES</span>
-          <h2 style={styles.sectionTitle}>Everything You Need To Build A Unicorn</h2>
-          <p style={styles.sectionSubtitle}>
-            Engineered with best practices, seamless developer experience, and clean modular code.
-          </p>
-        </div>
-
-        <div style={styles.featuresGrid}>
-          {/* Feature 1 */}
-          <div style={styles.featureCard}>
-            <div style={styles.featureIconBox}>🔒</div>
-            <h3 style={styles.featureTitle}>Modular Authentication</h3>
-            <p style={styles.featureDescription}>
-              Pre-configured NextAuth, Clerk, or Better Auth with light-theme SignIn/SignUp pages and Proxy edge route restriction.
-            </p>
-            <div style={styles.featureTag}>OAuth & Sessions Ready</div>
-          </div>
-
-          {/* Feature 2 */}
-          <div style={styles.featureCard}>
-            <div style={styles.featureIconBox}>🗄️</div>
-            <h3 style={styles.featureTitle}>Type-Safe Database & ORM</h3>
-            <p style={styles.featureDescription}>
-              PostgreSQL, Neon Serverless Postgres, or Supabase powered by Drizzle ORM with schema push and studio migration scripts.
-            </p>
-            <div style={styles.featureTag}>Instant Schema Sync</div>
-          </div>
-
-          {/* Feature 3 */}
-          <div style={styles.featureCard}>
-            <div style={styles.featureIconBox}>💳</div>
-            <h3 style={styles.featureTitle}>Payments & Subscriptions</h3>
-            <p style={styles.featureDescription}>
-              Stripe and Lemon Squeezy pre-wired checkout handlers, customer portal links, and secure webhook event verification.
-            </p>
-            <div style={styles.featureTag}>Revenue Ready</div>
-          </div>
-
-          {/* Feature 4 */}
-          <div style={styles.featureCard}>
-            <div style={styles.featureIconBox}>⏰</div>
-            <h3 style={styles.featureTitle}>Background Jobs & Cron</h3>
-            <p style={styles.featureDescription}>
-              Inngest background workers and cron schedules to handle AI tasks, notifications, and heavy jobs outside request lifecycles.
-            </p>
-            <div style={styles.featureTag}>Serverless Queues</div>
-          </div>
-
-          {/* Feature 5 */}
-          <div style={styles.featureCard}>
-            <div style={styles.featureIconBox}>📧</div>
-            <h3 style={styles.featureTitle}>Transactional Emails</h3>
-            <p style={styles.featureDescription}>
-              Resend and SendGrid API clients with clean endpoint wrappers for welcome emails, magic links, and billing alerts.
-            </p>
-            <div style={styles.featureTag}>High Deliverability</div>
-          </div>
-
-          {/* Feature 6 */}
-          <div style={styles.featureCard}>
-            <div style={styles.featureIconBox}>🎨</div>
-            <h3 style={styles.featureTitle}>Modern Styling & UI</h3>
-            <p style={styles.featureDescription}>
-              Tailwind CSS v4, Shadcn UI components, DaisyUI, or FlyonUI with responsive dark and light modes out of the box.
-            </p>
-            <div style={styles.featureTag}>Tailwind + Radix</div>
-          </div>
-        </div>
-      </section>
-
-      {/* Quick Start Step Guide */}
-      <section style={styles.stepsSection}>
-        <div style={styles.stepsCard}>
-          <h2 style={styles.stepsTitle}>Get Started in 3 Simple Steps</h2>
-          <div style={styles.stepsGrid}>
-            <div style={styles.stepItem}>
-              <div style={styles.stepNumber}>1</div>
-              <h4 style={styles.stepHeading}>Scaffold Stack</h4>
-              <p style={styles.stepText}>Run the CLI and select your database, auth, UI library, and payment gateway.</p>
+      <main id="main">
+        {/* Hero */}
+        <section className="relative overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(129,140,248,0.35),transparent)]"
+          />
+          <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-5 pt-16 pb-24 lg:grid-cols-[1.05fr_1fr] lg:pt-24">
+            <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 motion-reduce:animate-none">
+              <p className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-sm font-medium text-emerald-800">
+                <span className="size-2 rounded-full bg-emerald-500" aria-hidden="true" />
+                Free plan · no card needed
+              </p>
+              <h1 className="mt-6 text-4xl leading-[1.08] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+                Post everywhere.{" "}
+                <span className="bg-gradient-to-r from-indigo-600 to-violet-500 bg-clip-text text-transparent">
+                  Sound like you.
+                </span>
+              </h1>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-slate-600">
+                engage O Yes is the simple social media scheduler for creators and small businesses. Write once,
+                let the AI adapt it to every network in your voice, and schedule the week in minutes.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Link href="/sign-up" className={primaryCta}>
+                  Start free <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+                <a href="#how" className={secondaryCta}>
+                  See how it works
+                </a>
+              </div>
+              <p className="mt-5 text-sm text-slate-500">3 accounts · 30 posts a month · 30 AI drafts — free, forever.</p>
             </div>
-            <div style={styles.stepItem}>
-              <div style={styles.stepNumber}>2</div>
-              <h4 style={styles.stepHeading}>Configure Keys</h4>
-              <p style={styles.stepText}>Fill in your API credentials in the pre-generated <code>.env</code> file.</p>
-            </div>
-            <div style={styles.stepItem}>
-              <div style={styles.stepNumber}>3</div>
-              <h4 style={styles.stepHeading}>Ship to Production</h4>
-              <p style={styles.stepText}>Deploy seamlessly to Vercel, Railway, or AWS with standard Next.js build scripts.</p>
+
+            <div className="pt-12 pb-10 lg:pt-0 lg:pb-0 animate-in fade-in slide-in-from-bottom-6 delay-150 duration-700 fill-mode-backwards motion-reduce:animate-none">
+              <ComposerMockup />
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Final CTA Banner */}
-      <section style={styles.ctaBannerSection}>
-        <div style={styles.ctaBanner}>
-          <h2 style={styles.ctaBannerTitle}>Ready to build your next big thing?</h2>
-          <p style={styles.ctaBannerText}>
-            Join thousands of developers launching faster with the FastNextJS boilerplate.
-          </p>
-          <div style={styles.ctaBannerButtons}>
-            <Link href="/sign-up" style={styles.ctaBannerBtn}>
-              Start Building Now →
+        {/* Networks */}
+        <section aria-labelledby="networks-title" className="border-y border-indigo-100 bg-white">
+          <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 px-5 py-10 text-center">
+            <h2 id="networks-title" className="text-sm font-semibold tracking-wide text-slate-500 uppercase">
+              One post, every network
+            </h2>
+            <ul className="flex flex-wrap justify-center gap-2.5">
+              {FREE_NETWORKS.map((n) => (
+                <li key={n} className="rounded-full border border-indigo-100 bg-[#F7F6FF] px-4 py-2 text-sm font-semibold text-indigo-950">
+                  {n}
+                </li>
+              ))}
+              {PAID_NETWORKS.map((n) => (
+                <li key={n} className="rounded-full border border-dashed border-violet-200 px-4 py-2 text-sm font-semibold text-violet-800">
+                  {n}
+                </li>
+              ))}
+            </ul>
+            <p className="text-sm text-slate-500">
+              <span className="font-medium text-violet-800">Dashed</span> networks are on Creator and Pro plans.
+            </p>
+          </div>
+        </section>
+
+        {/* Pillars */}
+        <section aria-labelledby="why-title" className="mx-auto max-w-6xl px-5 py-24">
+          <div className="max-w-2xl">
+            <h2 id="why-title" className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+              Scheduling shouldn&rsquo;t need a manual or a credit card
+            </h2>
+            <p className="mt-4 text-lg text-slate-600">
+              Most schedulers are built for agencies and automation fans. We built this one for people who just want
+              their posts out, on time, sounding right.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {PILLARS.map(({ icon: Icon, title, body }) => (
+              <div key={title} className="rounded-2xl border border-indigo-100 bg-white p-7">
+                <span className="grid size-11 place-items-center rounded-xl bg-indigo-50 text-indigo-600">
+                  <Icon className="size-5" aria-hidden="true" />
+                </span>
+                <h3 className="mt-5 text-lg font-semibold">{title}</h3>
+                <p className="mt-2 leading-relaxed text-slate-600">{body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* How it works */}
+        <section id="how" aria-labelledby="how-title" className="scroll-mt-20 bg-indigo-950 text-white">
+          <div className="mx-auto max-w-6xl px-5 py-24">
+            <h2 id="how-title" className="text-3xl font-bold tracking-tight sm:text-4xl">
+              From idea to scheduled in three steps
+            </h2>
+            <ol className="mt-12 grid gap-10 md:grid-cols-3">
+              {STEPS.map(({ icon: Icon, title, body }, i) => (
+                <li key={title} className="relative">
+                  <div className="flex items-center gap-3">
+                    <span className="grid size-11 place-items-center rounded-full border-2 border-indigo-400 text-sm font-bold text-indigo-200">
+                      {i + 1}
+                    </span>
+                    <Icon className="size-5 text-indigo-300" aria-hidden="true" />
+                  </div>
+                  <h3 className="mt-5 text-lg font-semibold">{title}</h3>
+                  <p className="mt-2 leading-relaxed text-indigo-200">{body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* Features */}
+        <section id="features" aria-labelledby="features-title" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-24">
+          <div className="max-w-2xl">
+            <h2 id="features-title" className="text-3xl font-bold tracking-tight sm:text-4xl">
+              Everything you need, nothing you don&rsquo;t
+            </h2>
+            <p className="mt-4 text-lg text-slate-600">The parts of scheduling that actually save you time.</p>
+          </div>
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {FEATURES.map(({ icon: Icon, title, body, span }) => (
+              <div
+                key={title}
+                className={`rounded-2xl border border-indigo-100 bg-white p-7 transition-shadow duration-300 hover:shadow-[0_16px_40px_-20px_rgba(79,70,229,0.35)] ${span}`}
+              >
+                <Icon className="size-6 text-indigo-600" aria-hidden="true" />
+                <h3 className="mt-4 text-lg font-semibold">{title}</h3>
+                <p className="mt-2 max-w-prose leading-relaxed text-slate-600">{body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Pricing */}
+        <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-20 border-t border-indigo-100 bg-[#EFEDFF]">
+          <div className="mx-auto max-w-6xl px-5 py-24">
+            <div className="mx-auto max-w-2xl text-center">
+              <h2 id="pricing-title" className="text-3xl font-bold tracking-tight sm:text-4xl">
+                Start free. Upgrade when it pays for itself.
+              </h2>
+              <p className="mt-4 text-lg text-slate-600">Simple plans, priced for people, not agencies.</p>
+            </div>
+            <div className="mt-10">
+              <Pricing />
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="faq" aria-labelledby="faq-title" className="mx-auto max-w-3xl scroll-mt-20 px-5 py-24">
+          <h2 id="faq-title" className="text-center text-3xl font-bold tracking-tight sm:text-4xl">
+            Questions, answered
+          </h2>
+          <div className="mt-10">
+            <Faq />
+          </div>
+        </section>
+
+        {/* Final CTA */}
+        <section className="px-5 pb-24">
+          <div className="mx-auto max-w-6xl overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 to-violet-600 px-8 py-16 text-center text-white">
+            <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+              Your next week of posts, done before lunch.
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-lg text-indigo-100">
+              Free plan, no card. Connect an account and schedule your first post in about two minutes.
+            </p>
+            <Link
+              href="/sign-up"
+              className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white px-6 text-base font-semibold text-indigo-700 transition-colors duration-200 outline-none hover:bg-indigo-50 focus-visible:ring-3 focus-visible:ring-white/60"
+            >
+              Start free <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
-      {/* Footer */}
-      <footer style={styles.footer}>
-        <div style={styles.footerContainer}>
-          <div style={styles.footerBrand}>
-            <div style={styles.brandIcon}>⚡</div>
-            <span style={styles.brandText}>FastNextJS</span>
-          </div>
-          <p style={styles.footerCopyright}>
-            Made with <span style={{ color: '#ef4444' }}>♥</span> by{' '}
-            <a
-              href="https://www.youtube.com/@tubeguruji"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={styles.authorLink}
-            >
-              Tubeguruji
-            </a>{' '}
-            © {new Date().getFullYear()}. All rights reserved.
-          </p>
+      <footer className="border-t border-indigo-100 bg-white">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 text-sm text-slate-500 sm:flex-row">
+          <Logo className="text-base" />
+          <nav aria-label="Footer" className="flex gap-5">
+            <a href="#pricing" className={`rounded hover:text-indigo-900 ${focusRing}`}>Pricing</a>
+            <a href="#faq" className={`rounded hover:text-indigo-900 ${focusRing}`}>FAQ</a>
+            <Link href="/sign-in" className={`rounded hover:text-indigo-900 ${focusRing}`}>Sign in</Link>
+          </nav>
+          <p>© {new Date().getFullYear()} engage O Yes</p>
         </div>
       </footer>
     </div>
   );
 }
-
-const styles: Record<string, React.CSSProperties> = {
-  wrapper: {
-    minHeight: '100vh',
-    backgroundColor: '#09090b',
-    color: '#fafafa',
-    fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-    position: 'relative',
-    overflowX: 'hidden',
-  },
-  glowTopLeft: {
-    position: 'absolute',
-    top: '-150px',
-    left: '-150px',
-    width: '500px',
-    height: '500px',
-    background: 'radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, transparent 70%)',
-    pointerEvents: 'none',
-  },
-  glowTopRight: {
-    position: 'absolute',
-    top: '-150px',
-    right: '-150px',
-    width: '500px',
-    height: '500px',
-    background: 'radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 70%)',
-    pointerEvents: 'none',
-  },
-  navbar: {
-    position: 'sticky',
-    top: 0,
-    zIndex: 50,
-    backdropFilter: 'blur(12px)',
-    backgroundColor: 'rgba(9, 9, 11, 0.8)',
-    borderBottom: '1px solid rgba(39, 39, 42, 0.8)',
-  },
-  navContainer: {
-    maxWidth: '1200px',
-    margin: '0 auto',
-    padding: '1rem 1.5rem',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  brand: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '0.6rem',
-    textDecoration: 'none',
-    color: '#fafafa',
-  },
-  brandIcon: {
-    width: '32px',
-    height: '32px',
-    borderRadius: '8px',
-    background: 'linear-gradient(135deg, #38bdf8, #818cf8)',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    fontSize: '1rem',
-    fontWeight: 700,
-  },
-  brandText: {
-    fontSize: '1.2rem',
-    fontWeight: 800,
-    letterSpacing: '-0.02em',
-  },
-  brandVersion: {
-    fontSize: '0.7rem',
-    fontWeight: 600,
-    padding: '0.15rem 0.45rem',
-    borderRadius: '9999px',
-    backgroundColor: '#27272a',
-    color: '#38bdf8',
-    border: '1px solid #3f3f46',
-  },
-  navLinks: {
-    display: 'flex',
-    gap: '1.75rem',
-    alignItems: 'center',
-  },
-  navLink: {
-    color: '#a1a1aa',
-    textDecoration: 'none',
-    fontSize: '0.9rem',
-    fontWeight: 500,
-    transition: 'color 0.2s',
-  },
-  navAuth: {
-    display: 'flex',
-    gap: '0.75rem',
-    alignItems: 'center',
-  },
-  signInBtn: {
-    color: '#fafafa',
-    textDecoration: 'none',
-    fontSize: '0.875rem',
-    fontWeight: 500,
-    padding: '0.5rem 1rem',
-    borderRadius: '8px',
-    transition: 'background-color 0.2s',
-  },
-  getStartedNavBtn: {
-    backgroundColor: '#38bdf8',
-    color: '#09090b',
-    textDecoration: 'none',
-    fontSize: '0.875rem',
-    fontWeight: 600,
-    padding: '0.5rem 1rem',
-    borderRadius: '8px',
-    transition: 'opacity 0.2s',
-  },
-  heroSection: {
-    maxWidth: '1000px',
-    margin: '0 auto',
-    padding: '5rem 1.5rem 4rem 1.5rem',
-    textAlign: 'center',
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-  },
-  heroBadge: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '0.5rem',
-    padding: '0.4rem 1rem',
-    borderRadius: '9999px',
-    backgroundColor: 'rgba(39, 39, 42, 0.6)',
-    border: '1px solid #3f3f46',
-    fontSize: '0.825rem',
-    fontWeight: 500,
-    color: '#e4e4e7',
-    marginBottom: '2rem',
-  },
-  badgePulse: {
-    width: '8px',
-    height: '8px',
-    borderRadius: '50%',
-    backgroundColor: '#38bdf8',
-    boxShadow: '0 0 8px #38bdf8',
-  },
-  heroTitle: {
-    fontSize: 'clamp(2.5rem, 5vw, 4.25rem)',
-    fontWeight: 800,
-    lineHeight: 1.15,
-    letterSpacing: '-0.035em',
-    margin: '0 0 1.5rem 0',
-  },
-  gradientText: {
-    background: 'linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%)',
-    WebkitBackgroundClip: 'text',
-    WebkitTextFillColor: 'transparent',
-  },
-  heroSubtitle: {
-    fontSize: 'clamp(1rem, 2vw, 1.25rem)',
-    color: '#a1a1aa',
-    lineHeight: 1.6,
-    maxWidth: '720px',
-    margin: '0 0 2.5rem 0',
-  },
-  ctaGroup: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    gap: '1rem',
-    justifyContent: 'center',
-    marginBottom: '3.5rem',
-  },
-  primaryCta: {
-    padding: '0.85rem 2rem',
-    borderRadius: '10px',
-    background: 'linear-gradient(135deg, #38bdf8, #60a5fa)',
-    color: '#09090b',
-    fontWeight: 700,
-    fontSize: '1rem',
-    textDecoration: 'none',
-    boxShadow: '0 10px 25px -5px rgba(56, 189, 248, 0.4)',
-    transition: 'transform 0.2s, box-shadow 0.2s',
-  },
-  secondaryCta: {
-    padding: '0.85rem 2rem',
-    borderRadius: '10px',
-    backgroundColor: 'rgba(24, 24, 27, 0.8)',
-    border: '1px solid #3f3f46',
-    color: '#fafafa',
-    fontWeight: 600,
-    fontSize: '1rem',
-    textDecoration: 'none',
-    transition: 'background-color 0.2s, border-color 0.2s',
-  },
-  terminalBox: {
-    width: '100%',
-    maxWidth: '480px',
-    backgroundColor: '#18181b',
-    border: '1px solid #27272a',
-    borderRadius: '12px',
-    overflow: 'hidden',
-    boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.5)',
-    marginBottom: '4rem',
-  },
-  terminalHeader: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '6px',
-    padding: '0.6rem 1rem',
-    backgroundColor: '#121214',
-    borderBottom: '1px solid #27272a',
-  },
-  dotRed: { width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#ef4444' },
-  dotYellow: { width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#eab308' },
-  dotGreen: { width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#22c55e' },
-  terminalTitle: { marginLeft: 'auto', fontSize: '0.75rem', color: '#71717a' },
-  terminalContent: {
-    padding: '1rem 1.25rem',
-    fontFamily: 'monospace',
-    fontSize: '0.925rem',
-    display: 'flex',
-    gap: '0.75rem',
-    alignItems: 'center',
-    textAlign: 'left',
-  },
-  terminalPrompt: { color: '#38bdf8', fontWeight: 700 },
-  terminalCommand: { color: '#e4e4e7' },
-  stackBanner: {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    gap: '1rem',
-    width: '100%',
-  },
-  stackLabel: {
-    fontSize: '0.75rem',
-    fontWeight: 700,
-    letterSpacing: '0.1em',
-    color: '#71717a',
-  },
-  stackPills: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    gap: '0.6rem',
-    justifyContent: 'center',
-  },
-  stackPill: {
-    fontSize: '0.8rem',
-    fontWeight: 500,
-    color: '#a1a1aa',
-    backgroundColor: 'rgba(24, 24, 27, 0.7)',
-    border: '1px solid #27272a',
-    padding: '0.4rem 0.85rem',
-    borderRadius: '9999px',
-  },
-  featuresSection: {
-    maxWidth: '1200px',
-    margin: '0 auto',
-    padding: '5rem 1.5rem',
-  },
-  sectionHeader: {
-    textAlign: 'center',
-    maxWidth: '700px',
-    margin: '0 auto 3.5rem auto',
-  },
-  sectionBadge: {
-    fontSize: '0.75rem',
-    fontWeight: 700,
-    letterSpacing: '0.1em',
-    color: '#38bdf8',
-    marginBottom: '0.5rem',
-    display: 'block',
-  },
-  sectionTitle: {
-    fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)',
-    fontWeight: 800,
-    letterSpacing: '-0.025em',
-    margin: '0 0 1rem 0',
-  },
-  sectionSubtitle: {
-    fontSize: '1rem',
-    color: '#a1a1aa',
-    lineHeight: 1.6,
-    margin: 0,
-  },
-  featuresGrid: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-    gap: '1.5rem',
-  },
-  featureCard: {
-    backgroundColor: '#18181b',
-    border: '1px solid #27272a',
-    borderRadius: '16px',
-    padding: '2rem',
-    display: 'flex',
-    flexDirection: 'column',
-    position: 'relative',
-    transition: 'border-color 0.2s, transform 0.2s',
-  },
-  featureIconBox: {
-    width: '48px',
-    height: '48px',
-    borderRadius: '12px',
-    backgroundColor: '#27272a',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    fontSize: '1.5rem',
-    marginBottom: '1.25rem',
-  },
-  featureTitle: {
-    fontSize: '1.25rem',
-    fontWeight: 700,
-    margin: '0 0 0.75rem 0',
-    color: '#fafafa',
-  },
-  featureDescription: {
-    fontSize: '0.9rem',
-    color: '#a1a1aa',
-    lineHeight: 1.6,
-    margin: '0 0 1.5rem 0',
-  },
-  featureTag: {
-    marginTop: 'auto',
-    fontSize: '0.75rem',
-    fontWeight: 600,
-    color: '#38bdf8',
-    backgroundColor: 'rgba(56, 189, 248, 0.08)',
-    border: '1px solid rgba(56, 189, 248, 0.2)',
-    padding: '0.25rem 0.6rem',
-    borderRadius: '6px',
-    alignSelf: 'flex-start',
-  },
-  stepsSection: {
-    maxWidth: '1200px',
-    margin: '0 auto',
-    padding: '2rem 1.5rem 5rem 1.5rem',
-  },
-  stepsCard: {
-    backgroundColor: '#121215',
-    border: '1px solid #27272a',
-    borderRadius: '20px',
-    padding: '3rem 2rem',
-    textAlign: 'center',
-  },
-  stepsTitle: {
-    fontSize: '1.75rem',
-    fontWeight: 800,
-    marginBottom: '2.5rem',
-  },
-  stepsGrid: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-    gap: '2rem',
-    textAlign: 'left',
-  },
-  stepItem: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '0.5rem',
-  },
-  stepNumber: {
-    width: '36px',
-    height: '36px',
-    borderRadius: '50%',
-    backgroundColor: '#38bdf8',
-    color: '#09090b',
-    fontWeight: 800,
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    fontSize: '1.1rem',
-    marginBottom: '0.5rem',
-  },
-  stepHeading: {
-    fontSize: '1.15rem',
-    fontWeight: 700,
-    margin: 0,
-    color: '#fafafa',
-  },
-  stepText: {
-    fontSize: '0.875rem',
-    color: '#a1a1aa',
-    lineHeight: 1.5,
-    margin: 0,
-  },
-  ctaBannerSection: {
-    maxWidth: '1000px',
-    margin: '0 auto',
-    padding: '0 1.5rem 5rem 1.5rem',
-  },
-  ctaBanner: {
-    background: 'linear-gradient(135deg, rgba(56, 189, 248, 0.15) 0%, rgba(168, 85, 247, 0.15) 100%)',
-    border: '1px solid rgba(56, 189, 248, 0.3)',
-    borderRadius: '20px',
-    padding: '3.5rem 2rem',
-    textAlign: 'center',
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    gap: '1rem',
-  },
-  ctaBannerTitle: {
-    fontSize: 'clamp(1.75rem, 3vw, 2.25rem)',
-    fontWeight: 800,
-    margin: 0,
-  },
-  ctaBannerText: {
-    fontSize: '1rem',
-    color: '#a1a1aa',
-    maxWidth: '550px',
-    margin: 0,
-  },
-  ctaBannerButtons: {
-    marginTop: '1rem',
-  },
-  ctaBannerBtn: {
-    backgroundColor: '#38bdf8',
-    color: '#09090b',
-    fontWeight: 700,
-    fontSize: '1rem',
-    padding: '0.85rem 2rem',
-    borderRadius: '10px',
-    textDecoration: 'none',
-    boxShadow: '0 10px 20px -5px rgba(56, 189, 248, 0.4)',
-  },
-  footer: {
-    borderTop: '1px solid #27272a',
-    backgroundColor: '#09090b',
-    padding: '2.5rem 1.5rem',
-  },
-  footerContainer: {
-    maxWidth: '1200px',
-    margin: '0 auto',
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    gap: '1rem',
-    textAlign: 'center',
-  },
-  footerBrand: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '0.5rem',
-  },
-  footerCopyright: {
-    fontSize: '0.875rem',
-    color: '#71717a',
-    margin: 0,
-  },
-  authorLink: {
-    color: '#a1a1aa',
-    textDecoration: 'underline',
-  },
-};
