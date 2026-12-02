@@ -5,17 +5,30 @@ import { signIn } from 'next-auth/react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 
+function signInErrorMessage(code: string | null): string | null {
+  if (!code) return null;
+  switch (code) {
+    case 'OAuthSignin':
+    case 'OAuthCallback':
+      return 'Could not connect to the sign-in provider. Please try again.';
+    case 'OAuthAccountNotLinked':
+      return 'This email is already linked to another sign-in method. Use the one you signed up with.';
+    case 'OAuthCreateAccount':
+      return 'We could not create your account. Make sure your provider shares your email address.';
+    case 'AccessDenied':
+      return 'Sign-in was cancelled.';
+    default:
+      return 'Something went wrong signing you in. Please try again.';
+  }
+}
+
 function SignInContent() {
   const searchParams = useSearchParams();
-  const callbackUrl = searchParams.get('callbackUrl') || '/';
+  const callbackUrl = searchParams.get('callbackUrl') || '/create';
   const urlError = searchParams.get('error');
 
   const [oauthLoading, setOauthLoading] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(
-    urlError === 'OAuthSignin' || urlError === 'OAuthCallback'
-      ? 'Error connecting with OAuth provider. Please check your credentials.'
-      : null
-  );
+  const [error, setError] = useState<string | null>(signInErrorMessage(urlError));
 
   const handleOAuthSignIn = (provider: 'google' | 'github') => {
     setOauthLoading(provider);

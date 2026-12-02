@@ -15,16 +15,17 @@ export default withAuth(
     pages: {
       signIn: "/sign-in",
     },
-    secret: process.env.NEXTAUTH_SECRET || "default-development-secret-change-in-env",
+    secret: process.env.NEXTAUTH_SECRET,
   }
 );
 
 // Define which routes to protect/restrict from unauthorized users
 export const config = {
   matcher: [
-    "/protected/:path*",
-    "/admin/:path*",
-    "/profile/:path*",
+    "/create/:path*",
+    "/calendar/:path*",
+    "/posts/:path*",
+    "/accounts/:path*",
     "/settings/:path*",
   ],
 };
