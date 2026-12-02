@@ -2,6 +2,7 @@ import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 
 const ALGORITHM = "aes-256-gcm";
 const IV_LENGTH = 12;
+const AUTH_TAG_LENGTH = 16;
 
 function getKey(): Buffer {
   const raw = process.env.TOKEN_ENCRYPTION_KEY;
@@ -25,7 +26,9 @@ export function decrypt(blob: string): string {
   const parts = blob.split(".");
   if (parts.length !== 3) throw new Error("Invalid encrypted blob");
   const [iv, tag, ciphertext] = parts.map((p) => Buffer.from(p, "base64"));
-  const decipher = createDecipheriv(ALGORITHM, getKey(), iv);
+  if (iv.length !== IV_LENGTH) throw new Error("Invalid IV length");
+  if (tag.length !== AUTH_TAG_LENGTH) throw new Error("Invalid auth tag length");
+  const decipher = createDecipheriv(ALGORITHM, getKey(), iv, { authTagLength: AUTH_TAG_LENGTH });
   decipher.setAuthTag(tag);
   return Buffer.concat([decipher.update(ciphertext), decipher.final()]).toString("utf8");
 }
